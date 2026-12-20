@@ -1,5 +1,3 @@
-> **A maintained fork of [flutter_compass](https://github.com/hemanthrajv/flutter_compass).** The original package by Hemanth Raj V hasn't had a release since 2024 and has dozens of open issues. We forked it to fix them, and [agent44](https://agent44.ai) will maintain this plugin going forward.
-
 <img src="https://raw.githubusercontent.com/agent44-ai/flutter_compass_plus/main/doc/banner.png" alt="Flutter Compass Plus: a maintained Flutter compass with the old bugs fixed. Swap it in with one line.">
 
 # flutter_compass_plus
