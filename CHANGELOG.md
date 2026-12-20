@@ -1,3 +1,7 @@
+## 1.0.3
+
+* README: the banner and footer images now show on pub.dev.
+
 ## 1.0.2
 
 * README: images load from the repository, and the opening fork note and Credits section are removed.

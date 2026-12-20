@@ -1,6 +1,6 @@
 name: flutter_compass_plus
 description: "A maintained Flutter compass for Android and iOS with heading, camera heading, accuracy, calibration status and Swift Package Manager support. Fork of flutter_compass."
-version: 1.0.2
+version: 1.0.3
 homepage: https://agent44.ai
 repository: https://github.com/agent44-ai/flutter_compass_plus
 issue_tracker: https://github.com/agent44-ai/flutter_compass_plus/issues

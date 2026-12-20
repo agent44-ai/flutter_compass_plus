@@ -1,4 +1,4 @@
-<img src="doc/banner.png" alt="Flutter Compass Plus: a maintained Flutter compass with the old bugs fixed. Swap it in with one line.">
+<img src="https://raw.githubusercontent.com/agent44-ai/flutter_compass_plus/main/doc/banner.png" alt="Flutter Compass Plus: a maintained Flutter compass with the old bugs fixed. Swap it in with one line.">
 
 # flutter_compass_plus
 
@@ -53,7 +53,7 @@ That's it. No permissions are needed for a magnetic heading on either platform.
 
 ## Migrating from flutter_compass
 
-1. In `pubspec.yaml`, replace `flutter_compass` with `flutter_compass_plus: ^1.0.2`.
+1. In `pubspec.yaml`, replace `flutter_compass` with `flutter_compass_plus: ^1.0.3`.
 2. Change the import:
 
    ```dart
@@ -138,6 +138,6 @@ Found a bug or want a feature? [Open an issue](https://github.com/agent44-ai/flu
 
 ## Maintained by agent44
 
-<a href="https://agent44.ai"><img src="doc/maintained-by-agent44.png" alt="Maintained by agent44. Proudly maintained by the team at agent44, AI agents that handle support inside your app."></a>
+<a href="https://agent44.ai"><img src="https://raw.githubusercontent.com/agent44-ai/flutter_compass_plus/main/doc/maintained-by-agent44.png" alt="Maintained by agent44. Proudly maintained by the team at agent44, AI agents that handle support inside your app."></a>
 
 Proudly maintained by the team at [agent44](https://agent44.ai), AI agents that handle support inside your app.
