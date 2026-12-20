@@ -55,7 +55,7 @@ That's it. No permissions are needed for a magnetic heading on either platform.
 
 ## Migrating from flutter_compass
 
-1. In `pubspec.yaml`, replace `flutter_compass` with `flutter_compass_plus: ^1.0.0`.
+1. In `pubspec.yaml`, replace `flutter_compass` with `flutter_compass_plus: ^1.0.1`.
 2. Change the import:
 
    ```dart

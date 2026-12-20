@@ -1,4 +1,4 @@
-## 1.0.0
+## 1.0.1
 
 First release as `flutter_compass_plus`, a maintained fork of `flutter_compass` 0.8.1.
 Issue numbers refer to the original repository, hemanthrajv/flutter_compass.
@@ -27,7 +27,7 @@ Fixes:
 * iOS: device motion runs only while listening, and the heading follows the window scene's
   orientation instead of the deprecated status bar orientation.
 * Android build: namespace always set, compileSdk 36, minSdk 21, no bundled Gradle wrapper;
-  works with AGP 8 and 9 (#104, #117, #112, #72, #99, #66).
+  works with AGP 8 and 9 (#104, #117, #112, #72).
 
 New:
 * Swift Package Manager support, alongside CocoaPods (#126). Builds on community PRs #127
