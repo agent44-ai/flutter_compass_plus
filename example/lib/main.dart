@@ -1,170 +1,154 @@
+import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
-import 'package:flutter_compass/flutter_compass.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_compass_plus/flutter_compass_plus.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(MyApp());
+void main() => runApp(const CompassExampleApp());
 
-class MyApp extends StatefulWidget {
-  const MyApp({
-    Key? key,
-  }) : super(key: key);
+class CompassExampleApp extends StatelessWidget {
+  const CompassExampleApp({super.key});
 
   @override
-  _MyAppState createState() => _MyAppState();
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'flutter_compass_plus',
+      theme: ThemeData(colorSchemeSeed: Colors.indigo),
+      home: const CompassPage(),
+    );
+  }
 }
 
-class _MyAppState extends State<MyApp> {
-  bool _hasPermissions = false;
+class CompassPage extends StatefulWidget {
+  const CompassPage({super.key});
+
+  @override
+  State<CompassPage> createState() => _CompassPageState();
+}
+
+class _CompassPageState extends State<CompassPage> {
+  bool? _available;
+  bool _slow = false;
   CompassEvent? _lastRead;
   DateTime? _lastReadAt;
 
   @override
   void initState() {
     super.initState();
+    FlutterCompass.isAvailable().then((value) {
+      if (mounted) setState(() => _available = value);
+    });
+  }
 
-    _fetchPermissionStatus();
+  Future<void> _toggleRate(bool slow) async {
+    await FlutterCompass.setUpdateInterval(
+      Duration(milliseconds: slow ? 500 : 32),
+    );
+    setState(() => _slow = slow);
+  }
+
+  Future<void> _readOnce() async {
+    final event = await FlutterCompass.events!.first;
+    setState(() {
+      _lastRead = event;
+      _lastReadAt = DateTime.now();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          title: const Text('Flutter Compass'),
-        ),
-        body: Builder(builder: (context) {
-          if (_hasPermissions) {
-            return Column(
-              children: <Widget>[
-                _buildManualReader(),
-                Expanded(child: _buildCompass()),
-              ],
-            );
-          } else {
-            return _buildPermissionSheet();
-          }
-        }),
-      ),
-    );
-  }
-
-  Widget _buildManualReader() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Row(
-        children: <Widget>[
-          ElevatedButton(
-            child: Text('Read Value'),
-            onPressed: () async {
-              final CompassEvent tmp = await FlutterCompass.events!.first;
-              setState(() {
-                _lastRead = tmp;
-                _lastReadAt = DateTime.now();
-              });
-            },
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    '$_lastRead',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  Text(
-                    '$_lastReadAt',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-              ),
+    return Scaffold(
+      appBar: AppBar(title: const Text('flutter_compass_plus')),
+      body: switch (_available) {
+        null => const Center(child: CircularProgressIndicator()),
+        false => const Center(child: Text('This device has no compass.')),
+        true => Column(
+          children: [
+            SwitchListTile(
+              title: const Text('Slow updates (every 500 ms)'),
+              value: _slow,
+              onChanged: _toggleRate,
             ),
-          ),
-        ],
-      ),
+            ListTile(
+              title: const Text('Read once'),
+              subtitle: Text(
+                _lastRead == null
+                    ? 'Tap to read a single value'
+                    : '${_lastRead!.heading?.toStringAsFixed(1)}° at '
+                          '${_lastReadAt!.toIso8601String().substring(11, 19)}',
+              ),
+              trailing: const Icon(Icons.touch_app),
+              onTap: _readOnce,
+            ),
+            const Expanded(child: _LiveCompass()),
+          ],
+        ),
+      },
     );
   }
+}
 
-  Widget _buildCompass() {
+class _LiveCompass extends StatelessWidget {
+  const _LiveCompass();
+
+  @override
+  Widget build(BuildContext context) {
     return StreamBuilder<CompassEvent>(
       stream: FlutterCompass.events,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Text('Error reading heading: ${snapshot.error}');
-        }
-
-        if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(
-            child: CircularProgressIndicator(),
+            child: Text('Error reading heading: ${snapshot.error}'),
           );
         }
-
-        double? direction = snapshot.data!.heading;
-
-        // if direction is null, then device does not support this sensor
-        // show error message
-        if (direction == null)
-          return Center(
-            child: Text("Device does not have sensors !"),
-          );
-
-        return Material(
-          shape: CircleBorder(),
-          clipBehavior: Clip.antiAlias,
-          elevation: 4.0,
-          child: Container(
-            padding: EdgeInsets.all(16.0),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
+        final event = snapshot.data;
+        if (event == null) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final heading = event.heading;
+        if (heading == null) {
+          return const Center(child: Text('This device has no compass.'));
+        }
+        final text = Theme.of(context).textTheme;
+        return Column(
+          children: [
+            if (event.needsCalibration)
+              const MaterialBanner(
+                content: Text(
+                  'Compass needs calibrating. Move your phone in a figure eight.',
+                ),
+                leading: Icon(Icons.warning_amber),
+                actions: [SizedBox.shrink()],
+              ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Text(
+                    '${heading.toStringAsFixed(0)}°',
+                    style: text.displayMedium,
+                  ),
+                  Text(
+                    'Camera: ${event.headingForCameraMode?.toStringAsFixed(0)}°'
+                    '   Accuracy: '
+                    '${event.accuracy == null ? 'unknown' : '±${event.accuracy!.toStringAsFixed(0)}°'}',
+                    style: text.bodyMedium,
+                  ),
+                ],
+              ),
             ),
-            child: Transform.rotate(
-              angle: (direction * (math.pi / 180) * -1),
-              child: Image.asset('assets/compass.jpg'),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Transform.rotate(
+                  angle: -heading * math.pi / 180,
+                  child: ClipOval(child: Image.asset('assets/compass.jpg')),
+                ),
+              ),
             ),
-          ),
+          ],
         );
       },
     );
-  }
-
-  Widget _buildPermissionSheet() {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Text('Location Permission Required'),
-          ElevatedButton(
-            child: Text('Request Permissions'),
-            onPressed: () {
-              Permission.locationWhenInUse.request().then((ignored) {
-                _fetchPermissionStatus();
-              });
-            },
-          ),
-          SizedBox(height: 16),
-          ElevatedButton(
-            child: Text('Open App Settings'),
-            onPressed: () {
-              openAppSettings().then((opened) {
-                //
-              });
-            },
-          )
-        ],
-      ),
-    );
-  }
-
-  void _fetchPermissionStatus() {
-    Permission.locationWhenInUse.status.then((status) {
-      if (mounted) {
-        setState(() => _hasPermissions = status == PermissionStatus.granted);
-      }
-    });
   }
 }

@@ -1,3 +1,46 @@
+## 1.0.1
+
+First release as `flutter_compass_plus`, a maintained fork of `flutter_compass` 0.8.1.
+Issue numbers refer to the original repository, hemanthrajv/flutter_compass.
+
+Breaking for people moving from flutter_compass:
+* The package is now `flutter_compass_plus`. Change the import to
+  `package:flutter_compass_plus/flutter_compass_plus.dart`. The `FlutterCompass` and
+  `CompassEvent` classes keep their names.
+* Requires Dart 3, Flutter 3.10, iOS 13 and Android API 21.
+
+Fixes:
+* Headings are always in the range 0 to 360 on both platforms (#75, #91).
+* Android: `headingForCameraMode` is calculated instead of always 0 (#69, #120, #48).
+* iOS: falls back to the magnetic heading when the true heading is unavailable, instead of
+  sending -1 (#111).
+* iOS: sends the last known heading on listen, so a still phone gets a first reading (#78).
+* Android: no more `ArrayIndexOutOfBoundsException` on devices that report extra sensor
+  values (#121), and NaN headings are dropped (#109).
+* Android: sensors are looked up and registered only while the stream has a listener, so
+  nothing is read at app launch (#124), and they are released on cancel and on engine detach
+  (#79, #24, #57). Builds on community PR #84.
+* Android: accuracy uses the rotation vector's own estimate when present, and no longer starts
+  out as "unreliable" (#46, #106).
+* iOS: the plugin is pure Swift, which fixes `flutter_compass-Swift.h file not found`
+  (#51, #100). Builds on community PR #122.
+* iOS: device motion runs only while listening, and the heading follows the window scene's
+  orientation instead of the deprecated status bar orientation.
+* Android build: namespace always set, compileSdk 36, minSdk 21, no bundled Gradle wrapper;
+  works with AGP 8 and 9 (#104, #117, #112, #72).
+
+New:
+* Swift Package Manager support, alongside CocoaPods (#126). Builds on community PRs #127
+  and #128.
+* `CompassEvent.needsCalibration` (#97, #81, #106).
+* `FlutterCompass.isAvailable()` checks for a compass without starting sensors (#17).
+* `FlutterCompass.setUpdateInterval()` (#96, #89). Builds on community PR #93.
+* `bearingBetween`, `relativeBearing` and `magneticToTrueHeading` helpers for pointing at a
+  place and correcting to true north (#16, #47, #40).
+* Documentation for every `CompassEvent` field (#52).
+* A new example app for current Flutter (#98, #82).
+* An iOS privacy manifest.
+
 ## 0.8.1
 * Bump the compileSdkVersion to 34 to support Android 14
 * Support the AGP >= 8
