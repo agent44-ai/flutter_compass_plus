@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/agent44-ai/flutter_compass_plus/main/doc/banner.png" alt="Flutter Compass Plus: a maintained Flutter compass with the old bugs fixed. Swap it in with one line.">
+<img src="doc/banner.png" alt="Flutter Compass Plus: a maintained Flutter compass with the old bugs fixed. Swap it in with one line.">
 
 # flutter_compass_plus
 
@@ -142,6 +142,6 @@ Forked from [flutter_compass](https://github.com/hemanthrajv/flutter_compass) by
 
 ## Maintained by agent44
 
-<a href="https://agent44.ai"><img src="https://raw.githubusercontent.com/agent44-ai/flutter_compass_plus/main/doc/maintained-by-agent44.png" alt="Maintained by agent44. Proudly maintained by the team at agent44, AI agents that handle support inside your app."></a>
+<a href="https://agent44.ai"><img src="doc/maintained-by-agent44.png" alt="Maintained by agent44. Proudly maintained by the team at agent44, AI agents that handle support inside your app."></a>
 
 Proudly maintained by the team at [agent44](https://agent44.ai), AI agents that handle support inside your app.
