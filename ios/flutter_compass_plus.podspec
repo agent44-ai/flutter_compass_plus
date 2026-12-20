@@ -3,7 +3,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'flutter_compass_plus'
-  s.version          = '1.0.1'
+  s.version          = '1.0.2'
   s.summary          = 'A Flutter compass. The heading varies from 0-360, 0 being north.'
   s.description      = <<-DESC
 A maintained fork of flutter_compass. The heading varies from 0-360, 0 being north.

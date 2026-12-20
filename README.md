@@ -53,7 +53,7 @@ That's it. No permissions are needed for a magnetic heading on either platform.
 
 ## Migrating from flutter_compass
 
-1. In `pubspec.yaml`, replace `flutter_compass` with `flutter_compass_plus: ^1.0.1`.
+1. In `pubspec.yaml`, replace `flutter_compass` with `flutter_compass_plus: ^1.0.2`.
 2. Change the import:
 
    ```dart
@@ -135,10 +135,6 @@ Simulators and emulators can't test a compass. The iOS simulator has no magnetom
 ## Contributing
 
 Found a bug or want a feature? [Open an issue](https://github.com/agent44-ai/flutter_compass_plus/issues). Pull requests are welcome.
-
-## Credits
-
-Forked from [flutter_compass](https://github.com/hemanthrajv/flutter_compass) by Hemanth Raj V and its contributors, under the MIT licence. Some fixes build on community pull requests to the original repository, credited in the [changelog](CHANGELOG.md).
 
 ## Maintained by agent44
 

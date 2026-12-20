@@ -1,3 +1,7 @@
+## 1.0.2
+
+* README: images load from the repository, and the opening fork note and Credits section are removed.
+
 ## 1.0.1
 
 First release as `flutter_compass_plus`, a maintained fork of `flutter_compass` 0.8.1.
