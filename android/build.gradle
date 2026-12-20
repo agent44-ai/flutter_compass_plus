@@ -1,5 +1,5 @@
-group 'com.hemanthraj.fluttercompass'
-version '1.0-SNAPSHOT'
+group = 'ai.agent44.flutter_compass_plus'
+version = '1.0'
 
 buildscript {
     repositories {
@@ -8,7 +8,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.1.1'
+        classpath 'com.android.tools.build:gradle:8.7.3'
     }
 }
 
@@ -22,17 +22,24 @@ rootProject.allprojects {
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 34
+    namespace = 'ai.agent44.flutter_compass_plus'
 
-    if (project.android.hasProperty("namespace")) {
-        namespace 'com.hemanthraj.fluttercompass'
+    compileSdk = 36
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
 
     defaultConfig {
-        minSdkVersion 20
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        minSdk = 21
     }
-    lintOptions {
-        disable 'InvalidPackage'
+
+    testOptions {
+        unitTests.returnDefaultValues = true
     }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
 }
